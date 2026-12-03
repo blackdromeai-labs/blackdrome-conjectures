@@ -1,0 +1,13 @@
+{
+  "title": "Blackdrome Conjectures: Machine-Checked Resolutions of Mathematical Conjectures",
+  "upload_type": "software",
+  "description": "Lean 4 proofs and disproofs of 298 mathematical conjectures across 271 problems from the OEIS, recent arXiv papers and Written on the Wall II, produced by Blackdrome agents. Three are first resolutions, to our knowledge.",
+  "creators": [
+    {"name": "Saxena, Atul", "affiliation": "Blackdrome AI Labs"}
+  ],
+  "license": "Apache-2.0",
+  "keywords": ["Lean 4", "formal verification", "conjectures", "OEIS", "automated theorem proving"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/google-deepmind/formal-conjectures", "relation": "requires", "scheme": "url"}
+  ]
+}

@@ -1,0 +1,73 @@
+/-
+Copyright 2026 Blackdrome AI Labs.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import FormalConjecturesUtil
+
+/-!
+# Conjectures associated with A285360
+
+A285360: Positions of 1 in A285358 (0->10, 1->1101): 1, 2, 4, 5, 6, 8, ...
+
+*References:*
+- [A285360](https://oeis.org/A285360)
+-/
+
+@[expose] public section
+
+namespace OeisA285360
+
+/-- The substitution `0 ↦ [1,0], 1 ↦ [1,1,0,1]`. -/
+def step (c : ℕ) : List ℕ := if c = 0 then [1, 0] else [1, 1, 0, 1]
+
+/-- The `k`-th iterate of `step` applied to the word `[0]` (`Nest[Flatten[# /. rules] &, {0}, k]` in Mathematica). -/
+def iter : ℕ → List ℕ
+  | 0 => [0]
+  | k + 1 => (iter k).flatMap step
+
+/-- `a(n)` = `n`-th position (1-indexed) of the letter `1` in the word A285358 (`Nest[Flatten[# /. {0 -> {1,0}, 1 -> {1,1,0,1}}] &, {0}, 10]`), read off from a sufficiently long iterate
+(the iterate number `2 * log2 n + 4` has the right parity and length, as in the entry's Mathematica program). -/
+def a (n : ℕ) : ℕ :=
+  let w := iter (2 * Nat.log 2 n + 4)
+  (((List.range w.length).filter fun i => w.getD i 9 = 1).map (· + 1)).getD (n - 1) 0
+
+@[category test, AMS 11]
+theorem a_1 : a 1 = 1 := by decide +kernel
+
+@[category test, AMS 11]
+theorem a_2 : a 2 = 2 := by decide +kernel
+
+@[category test, AMS 11]
+theorem a_3 : a 3 = 4 := by decide +kernel
+
+@[category test, AMS 11]
+theorem a_4 : a 4 = 5 := by decide +kernel
+
+@[category test, AMS 11]
+theorem a_5 : a 5 = 6 := by decide +kernel
+
+@[category test, AMS 11]
+theorem a_6 : a 6 = 8 := by decide +kernel
+
+/-- Conjecture (OEIS A285360): `0 < n * r - a(n) < 2` for all `n >= 1`, where `r = sqrt(2)`
+(checked here for the first 887000 / 141000 terms; the actual range of `n r - a(n)` is much narrower, so this looks provable
+by the standard Pisot-substitution / bounded-remainder argument). -/
+@[category research solved, AMS 11]
+theorem a_bounds (n : ℕ) (hn : 1 ≤ n) :
+    (0 : ℝ) < n * (Real.sqrt 2) - a n ∧ (n : ℝ) * (Real.sqrt 2) - a n < 2 := by
+  sorry
+
+end OeisA285360

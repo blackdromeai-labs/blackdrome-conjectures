@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite them as below."
+title: "Blackdrome Conjectures: Machine-Checked Resolutions of Mathematical Conjectures"
+type: software
+authors:
+  - family-names: "Saxena"
+    given-names: "Atul"
+    affiliation: "Blackdrome AI Labs"
+  - name: "Blackdrome AI Labs"
+license: Apache-2.0
+repository-code: "https://github.com/blackdromeai-labs/blackdrome-conjectures"
+keywords:
+  - Lean 4
+  - formal verification
+  - conjectures
+  - OEIS
+  - automated theorem proving
+abstract: >-
+  Lean 4 proofs and disproofs of 298 mathematical conjectures across 271 problems from the
+  OEIS, recent arXiv papers and Written on the Wall II, produced by
+  Blackdrome agents. Three are first resolutions, to our knowledge.

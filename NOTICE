@@ -1,0 +1,11 @@
+Blackdrome Conjectures
+Copyright 2026 Blackdrome AI Labs
+
+This product depends on Formal Conjectures
+(https://github.com/google-deepmind/formal-conjectures),
+Copyright The Formal Conjectures Authors, licensed under the Apache License 2.0.
+Some proofs in Blackdrome/Proofs refer to problem statements from that project.
+
+The formal statements in Blackdrome/Statements follow the conventions of Formal Conjectures.
+Problem descriptions cite their original sources: the OEIS (https://oeis.org) and the
+arXiv papers linked in each file.

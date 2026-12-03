@@ -1,0 +1,19 @@
+name = "blackdrome_conjectures"
+keywords = ["math", "lean4", "conjectures", "formal-verification"]
+defaultTargets = ["Blackdrome"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+
+[[lean_lib]]
+name = "Blackdrome"
+globs = ["Blackdrome.+"]
+[lean_lib.leanOptions]
+# Problem statements are stated with `sorry`; only the proofs are checked.
+warn.sorry = false
